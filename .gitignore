@@ -1,0 +1,13 @@
+# Never commit patient-level data or model caches
+*.csv
+*.csv.gz
+*.gz
+*.parquet
+*.pkl
+*.zip
+cache_private/
+corrected_private*/
+final_results*/
+pneumonia-data*/
+.ipynb_checkpoints/
+model_M4_*
