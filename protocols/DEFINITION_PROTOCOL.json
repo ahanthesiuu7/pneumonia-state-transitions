@@ -1,0 +1,10 @@
+{
+ "status": "checks of definitions and of one p-value, asked for by a reviewer after all results were known. No model is trained. No result here can replace the primary result.",
+ "T1": "MIMIC-IV: patients whose event time was set by a breathing tube item or a set tidal volume, split by source (tube item; set tidal volume only), with the oxygen device charted from 6 h before to 2 h after the sign and whether ventilation was also recorded.",
+ "T2": "eICU: the same share as the 13.6% given for MIMIC-IV: patients with a sign before the recorded event, among patients with a recorded event.",
+ "T3": "M4 minus M1 with saved predictions, without patients whose event time was set only by a ventilator setting (no tube item).",
+ "N1": "NWICU: hospital deaths and deaths as the first event with a time of death exactly at midnight; the reduced model without patients whose first event was such a death.",
+ "N2": "Prediction times per patient in all datasets, split by patients with and without an event.",
+ "P": "M3 minus M1 and the three nested steps, AUPRC, with 20,000 patient resamples (seed 42) instead of 1,000 or 2,000, because two earlier runs gave Holm-corrected p-values of 0.057 and 0.036 for the interaction step in the later-period test. The new value is reported in the paper whatever it is, and the earlier two are mentioned.",
+ "reporting": "every result is reported whatever it shows"
+}

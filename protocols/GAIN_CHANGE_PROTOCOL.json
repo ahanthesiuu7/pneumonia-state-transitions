@@ -1,0 +1,8 @@
+{
+ "status": "exploratory; asked for by a reviewer after the results of LEADTIME_PROTOCOL.json were known. That plan said that no further analysis would follow; this is a departure from it. No model is trained and no new prediction is made.",
+ "known_before": "M4 minus M1 with and without the contribution of missing values: development +0.0209 and +0.0106; later-period test +0.0174 and +0.0055; eICU -0.0018 and +0.0066 (AUPRC). The point estimates of the change are therefore already known; only their intervals are not.",
+ "main": "Change in the gain in eICU, AUPRC: (M4 minus M1 without the contribution of missing values) minus (M4 minus M1 of the main models). 95% CI from 1,000 paired patient resamples, seed 42.",
+ "secondary": "The same in the later-period test and in development data; the same for AUROC; eICU with hospitals resampled instead of patients.",
+ "wording": "If the main interval lies above 0, the paper says that the gain in eICU was larger without this contribution. If it includes 0, the paper says that the change was not clear, and missing values are not given as an explanation of the eICU result beyond a possibility. In neither case is it called a confirmed gain from trends.",
+ "reporting": "reported whatever it shows"
+}

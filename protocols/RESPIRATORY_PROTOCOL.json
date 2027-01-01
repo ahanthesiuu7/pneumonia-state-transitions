@@ -1,0 +1,11 @@
+{
+ "status": "exploratory; asked for in a clinical review after all other results were known; the primary result of the paper does not change",
+ "G1": "Trends in SpO2/FiO2 and in the ROX index. FiO2 is the recorded value, else 21% on room air, else 21 + 4 per L/min for low-flow oxygen up to 10 L/min. Both indices are calculated at every 4-hourly prediction time. Trend features of each index use the values at the current and the three previous prediction times (12 h): change from the latest earlier value, slope, standard deviation, minimum and maximum. Model A: M1 plus the current indices. Model B: model A plus the trend features of the indices, same hyperparameters as M1. Model C: M4 plus the current indices and their trend features, hyperparameters of M4. Main contrast: B minus A in AUPRC. Secondary: C minus A, C minus M4, AUROC, and the main contrast at prediction times where an index trend could be calculated.",
+ "G2": "Separate outcomes. M1 and M4 are trained again for (a) invasive ventilation as the first event within 24 h and (b) a vasopressor as the first event within 24 h, with the original hyperparameters. Another first event counts as no event. Death alone is not modelled because of the small number in the later-period test.",
+ "G3": "CURB-65 at each prediction time against M1 and M4: Glasgow Coma Scale below 15 for confusion, blood urea nitrogen above 19 mg/dL, respiratory rate 30 or more, systolic pressure below 90 or diastolic 60 or below, age 65 or more. Diastolic pressure is estimated as (3 x mean - systolic) / 2. Missing items receive 0 points.",
+ "G4": "Descriptive table of severity at the first prediction time and of hospital outcomes in all four datasets.",
+ "G5": "Descriptive counts: ICU patients with aspiration or influenza pneumonia codes who are not covered by the cohort codes; COVID-19 and viral codes in patients with and without a systemic antibiotic prescription.",
+ "rule": "No result here can replace the primary result. A gain is described as clear only if the 95% CI lies above 0 in both the later-period test and eICU.",
+ "tuning": "none",
+ "reporting": "every result is reported whatever it shows; no further analysis of trends follows"
+}

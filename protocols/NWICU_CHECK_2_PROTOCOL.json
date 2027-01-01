@@ -1,0 +1,10 @@
+{
+ "amendment": "Second version. The first run looked for sign 1 with too few words. Its item list showed procedure items that also point to a breathing tube or ventilator and had not been used: extubation or decannulation, spontaneous breathing trial, care of mechanically ventilated patients, and the ARDS weaning protocol. They are added to sign 1, with laboratory items whose label names a ventilator setting. The first run gave a main count of 29 of 1,114 (2.6%). When this version was written, the number of patients who had the added items but no recorded ventilation was not known. The rule is unchanged, and the result of this version replaces the first whatever it is.",
+ "status": "check of the NWICU ventilation events, asked for by a reviewer after all results were known. No model is trained. No result here can replace the primary result.",
+ "question": "Are invasive ventilation events missing in NWICU? They come from two procedure items only.",
+ "signs": "(1) any NWICU chart, procedure or laboratory item whose label points to a ventilator or a breathing tube; (2) a neuromuscular blocker, given in the medication record; (3) propofol or etomidate, a weaker sign because it is also used for procedures.",
+ "main count": "Patients in the analysis without recorded ventilation at any time who have sign 1 or sign 2 in the ICU stay.",
+ "rule": "If the main count is 5% or more of the patients without recorded ventilation, NWICU ventilation events are called incomplete, NWICU is described as supportive evidence only, and its AUROC gain is taken out of the conclusion of the abstract. If the share is below 5%, NWICU stays an external test, with the limit that events could not be confirmed fully.",
+ "sensitivity": "M4 minus M1 with saved predictions: (a) without patients who have sign 1 or 2 but no recorded ventilation; (b) with the first sign 1 or 2 used as the event when it comes before the recorded event; (c) the same with sign 3 added.",
+ "reporting": "every result is reported whatever it shows"
+}

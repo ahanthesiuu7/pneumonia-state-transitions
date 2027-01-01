@@ -1,0 +1,6 @@
+{
+ "what": "all analyses of the paper are run again on the corrected data, with the original hyperparameters",
+ "why": "the decision rule in CORRECTION_PROTOCOL.json did not require this, because the difference between M4 and M1 hardly changed over ten seeds; it is done because the event times were wrong in some patients and the level of performance fell",
+ "NWICU": "the same two corrections are applied; the tube correction only if NWICU has the chart items",
+ "reporting": "the corrected results replace the earlier ones in the paper whatever they show; the earlier main results stay in the supplement; no new analysis is added"
+}

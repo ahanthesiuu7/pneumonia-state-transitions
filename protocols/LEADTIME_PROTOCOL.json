@@ -1,0 +1,16 @@
+{
+ "status": "exploratory; asked for by a reviewer after all other results were known. The later-period test set and eICU have been used before. No result here can replace the primary result (M4 minus M1, AUPRC, +0.017, 95% CI -0.002 to 0.039).",
+ "L_question": "Do trend features help when there is still time to act?",
+ "L_main": "Saved predictions of the main models. For a lead time of 2, 6 and 12 h, prediction times with an event within that time are left out, so that the remaining events are 2 to 24 h, 6 to 24 h and 12 to 24 h away. Prediction times without an event within 24 h stay in. The main lead time is 6 h.",
+ "L_24": "For 24 h, the outcome becomes an event 24 to 48 h after the prediction time, and times with an event within 24 h are left out. The models were trained for 24 h and are not trained again.",
+ "L_measures": "M1, M4 and M4 minus M1: AUPRC and AUROC; sensitivity, specificity and positive predictive value per prediction time at one threshold per model, the 10% highest risks in the cross-validated development data. The threshold is the same at every lead time. The event rate changes with the lead time, so AUPRC and positive predictive value are compared between models, not between lead times.",
+ "F_question": "Is the added value of trends explained by how often staff record values?",
+ "F_recording": "Recording features, without any measured value: for six vital signs, the share of the last 12 h (or of the hours since ICU admission, if fewer) with a stored value; for seven laboratory tests, oxygen flow, FiO2 and Glasgow Coma Scale items, whether a current value exists and whether the trend window holds none, one or at least two values; for the oxygen support level, whether it is recorded.",
+ "F1": "Description by dataset, prediction times from 12 h, split by an event within 24 h.",
+ "F2": "Models with time in the ICU added to every set, because recording changes with time: background (age, sex, comorbidities); background + recording; M1; M1 + recording; M4 + recording. The first four use the hyperparameters of M1, the last those of M4. Contrasts in AUPRC and AUROC: (a) background + recording minus background; (b) M1 + recording minus M1; (c, main) M4 + recording minus M1 + recording.",
+ "F3": "Main models with the contribution of a missing value set to 0, without new training: how much of M1, of M4 and of their difference rests on which values are missing.",
+ "rule": "A gain or a difference is called clear only if the 95% CI lies on the same side of 0 in both the later-period test and eICU. No correction for multiple testing.",
+ "tuning": "none; seed 42; 1,000 patient resamples",
+ "not_done": "NWICU is only described (F1), because its ventilation events are incomplete. Feature windows are not changed.",
+ "reporting": "every result is reported whatever it shows; no further analysis follows from it"
+}

@@ -1,0 +1,10 @@
+{
+ "status": "exploratory; asked for in a critical review after all other results were known; the primary result of the paper does not change",
+ "F1": "Which part of the M4 minus M1 difference comes from trends. Two models use current values only and the hyperparameters of M4: one without and one with pairwise interactions. Contrasts in AUPRC with a 95% CI from resampling patients: interactions between current values; M4 minus the current-value model with interactions.",
+ "F2": "Randomness of training. M1 and M4 are trained with 10 random seeds (42 to 51), which also change the inner patient splits. Reported: mean, SD, minimum and maximum of the M4 minus M1 AUPRC and AUROC difference in the later-period test and eICU, and the difference with a 95% CI when the 10 predictions are averaged.",
+ "F3": "A gap before the event. Saved predictions. (a) MIMIC-IV: prediction times with the event within 2 h are left out. (b) All datasets: the last prediction time before the event is left out, so that the event is more than 4 h away.",
+ "F4": "Antibiotics. MIMIC-IV hospital prescriptions of a systemic antibiotic starting from 24 h before to 24 h after ICU admission, in place of antibiotics charted in the ICU only. M4 minus M1 with saved predictions.",
+ "rule": "No result here can replace the primary result. A gain is described as clear only if the 95% CI lies above 0 in both the later-period test and eICU; F4 has no eICU part and is described only as a sensitivity analysis.",
+ "tuning": "none",
+ "reporting": "every result is reported whatever it shows"
+}

@@ -1,0 +1,14 @@
+{
+ "status": "correction of errors found in a count-only audit; planned before any performance result on corrected data was seen, after all earlier results were known",
+ "errors": [
+  "MIMIC-IV and eICU: in some patients a breathing tube or set ventilator volume was charted before the recorded first event, or without any recorded event",
+  "both: the change feature compared a value with itself, giving 0, when the current value was older than the comparison time"
+ ],
+ "correction 1": "The first event is the earliest of the recorded event and the first tube sign. Tube signs, MIMIC-IV: any chart item with ETT or Endotracheal in its label, or tidal volume (set). eICU: tidal volume (set), plateau pressure, or an item with endotracheal or ETT in its label. Patients with an event in the first 4 h are excluded, prediction times at or after the event are removed, and labels are rebuilt.",
+ "correction 2": "When the current value is itself older than the comparison time (4 h for vital signs, 12 h for laboratory values), the change is taken from the latest earlier measurement in the same window, and is missing if there is none. Applies to MIMIC-IV and eICU.",
+ "models": "M1 to M4, original hyperparameters, no tuning. Seed 42 for the nested steps; ten seeds (42 to 51), predictions averaged, for M4 minus M1.",
+ "decision rule": "All analyses of the paper are run again on the corrected data, and the corrected result becomes the main result, if (a) the 95% CI of M4 minus M1 in AUPRC changes between including and excluding 0 in the later-period test or in eICU, or (b) the ten-seed averaged difference moves by more than 0.005 in either from the earlier values (+0.0116 and -0.0034, from RESULTS_FINAL_CHECKS). Ten seeds are used because one seed varies by about 0.006. Otherwise the corrected result is shown beside the earlier one in the main text and the errors are described.",
+ "vasopressor": "M1 and M4 trained for a vasopressor as the first event, five seeds, averaged. eICU: all patients, and without patients whose vasopressor time came only from the treatment list, which was entered a median of 6 h after the infusion record when both exist. The eICU gain is kept in the abstract only if the CI lies above 0 without these patients.",
+ "sensitivity": "prediction times at or after a verbal score marked ETT left out; eICU without second or later ICU stays",
+ "reporting": "every result is reported whatever it shows"
+}
